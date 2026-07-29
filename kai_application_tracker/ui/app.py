@@ -18,6 +18,7 @@ from kai_application_tracker.repository import (
 )
 from kai_application_tracker.schema import initialize_database
 from kai_application_tracker.settings import load_settings
+from kai_application_tracker.theme import apply_kai_theme, load_kai_theme
 
 
 class ApplicationTrackerApp:
@@ -26,6 +27,7 @@ class ApplicationTrackerApp:
         self.root.title(APP_NAME)
         self.root.geometry("1220x760")
         self.settings = load_settings()
+        self.theme = load_kai_theme(self.settings)
         initialize_database(self.settings)
         self.current_application_id = None
         self.job_lookup = {}
@@ -38,11 +40,7 @@ class ApplicationTrackerApp:
 
     def _configure_styles(self):
         style = ttk.Style()
-        if "clam" in style.theme_names():
-            style.theme_use("clam")
-        style.configure("TButton", padding=(10, 5))
-        style.configure("Treeview", rowheight=26)
-        style.configure("Header.TLabel", font=("Segoe UI", 12, "bold"))
+        apply_kai_theme(self.root, style, self.theme)
 
     def _build_ui(self):
         self.root.columnconfigure(0, weight=2)
@@ -138,7 +136,19 @@ class ApplicationTrackerApp:
         row += 1
 
         ttk.Label(right, text="Notes").grid(row=row, column=0, sticky="nw", pady=(8, 0))
-        self.notes_text = tk.Text(right, height=8, wrap="word")
+        self.notes_text = tk.Text(
+            right,
+            height=8,
+            wrap="word",
+            bg=self.theme.get("preview_text_background", "#060E1F"),
+            fg=self.theme.get("preview_text_foreground", "#EDF2F7"),
+            insertbackground=self.theme.get("preview_text_insert", "#EDF2F7"),
+            relief="flat",
+            borderwidth=0,
+            padx=8,
+            pady=8,
+            font=("Segoe UI", 10),
+        )
         self.notes_text.grid(row=row, column=1, columnspan=3, sticky="nsew", pady=(8, 0))
         row += 1
 

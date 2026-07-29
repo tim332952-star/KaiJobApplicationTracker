@@ -21,3 +21,4 @@ On first launch the app creates:
 - `dbo.JobApplicationActivity`
 
 Settings are stored in `settings.json` after first launch.
+"# KaiRecruitmentScreener" 
