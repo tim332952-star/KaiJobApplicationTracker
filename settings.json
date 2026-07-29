@@ -1,0 +1,9 @@
+{
+  "sql_server": "HPLapTop,1433",
+  "database": "KaiDataAnalytics",
+  "schema": "dbo",
+  "trusted_connection": true,
+  "username": "",
+  "password": "",
+  "kai_job_finder_path": "C:\\PyApps\\KaiJobFinder"
+}
